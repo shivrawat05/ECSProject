@@ -3,7 +3,7 @@ import db from "../config/db.js";
 export const ReminderModel = {
   async getAll() {
     const result = await db.query(
-      "SELECT * FROM reminders ORDER BY created_at DESC"
+      "SELECT * FROM reminders ORDER BY created_at DESC",
     );
     return result.rows;
   },
@@ -21,7 +21,7 @@ export const ReminderModel = {
       INSERT INTO reminders (reminder, notes, user_id)
       VALUES ($1, $2, $3)
       RETURNING *`,
-      [reminder, notes, userId]
+      [reminder, notes, userId],
     );
     return result.rows[0];
   },

@@ -1,5 +1,7 @@
 import express from "express";
-import reminderRoutes from "../src/routes/reminderRoutes.js";
+import reminderRoutes from "./routes/reminderRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+import db from "./config/db.js";
 
 const app = express();
 
@@ -8,6 +10,8 @@ app.use(express.urlencoded({ extended: true }));
 
 const PORT = process.env.PORT || 3000;
 
+// Use user routes
+app.use("/users", userRoutes);
 // Use reminder routes
 app.use("/reminders", reminderRoutes);
 app.get("/health", (req, res) => {

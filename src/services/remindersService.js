@@ -1,4 +1,4 @@
-import ERROR_MESSAGES from "../utils/CustomError.js";
+import ERROR_MESSAGES from "../utils/errorMessages.js";
 import { ReminderModel } from "../models/reminderModel.js";
 import CustomError from "../utils/CustomError.js";
 
@@ -51,17 +51,16 @@ export const ReminderService = {
   },
 
   async deleteReminder(reminderId) {
-    const authenticatedUserId = 1;
-
     const reminder = await ReminderModel.findById(reminderId);
 
     if (!reminder) {
       throw new CustomError(ERROR_MESSAGES.ITEM_NOT_FOUND, 404);
     }
 
-    if (reminder.user_id !== authenticatedUserId) {
-      throw new CustomError(ERROR_MESSAGES.FORBIDDEN, 403);
-    }
+    // For now, allow deletion (you can add authentication later)
+    // if (reminder.user_id !== authenticatedUserId) {
+    //   throw new CustomError(ERROR_MESSAGES.FORBIDDEN, 403);
+    // }
 
     const rowCount = await ReminderModel.delete(reminderId);
 

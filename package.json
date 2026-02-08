@@ -1,12 +1,14 @@
 {
-  "name": "ECSProject",
+  "name": "ecs-project",
   "version": "1.0.0",
   "description": "Backend deployment with AWS ECS",
   "main": "src/index.js",
   "type": "module",
   "scripts": {
     "start": "node src/index.js",
-    "dev": "node --watch --env-file=.env src/index.js"
+    "dev": "node --watch --env-file=.env src/index.js",
+    "prod": "node --watch --env-file=.env.production src/index.js",
+    "migrate": "node --env-file=.env src/migrations/migrate.js"
   },
   "author": "Shivang Rawat",
   "license": "ISC",
